@@ -13,7 +13,7 @@ A retrieval-augmented generation demo built with FastAPI, ChromaDB, Sentence Tra
 
 ## Project Structure
 
-- `API.py` - FastAPI app that exposes the `/query` endpoint
+- `main.py` - FastAPI app that exposes the `/query` endpoint
 - `RAG.py` - document processing, vector store, retrieval, and generation logic
 - `RAG.ipynb` - notebook version of the pipeline and experiments
 - `PDFs/` - source documents to index
@@ -53,10 +53,16 @@ ollama serve
 Start the FastAPI app with:
 
 ```powershell
-python API.py
+python main.py
 ```
 
 The server runs on `http://0.0.0.0:8000` by default.
+
+You can also start it with Uvicorn:
+
+```powershell
+uvicorn main:app --reload
+```
 
 ### Query endpoint
 
@@ -96,7 +102,7 @@ If you delete `data/vector_store/`, it will be recreated the next time you rebui
 
 1. Add documents to `PDFs/`
 2. Run the indexing code from `RAG.py` or `RAG.ipynb`
-3. Start the API with `python API.py`
+3. Start the API with `python main.py`
 4. Send queries to `/query`
 
 ## Troubleshooting
