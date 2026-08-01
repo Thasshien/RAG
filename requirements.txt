@@ -1,0 +1,11 @@
+fastapi
+pydantic
+uvicorn
+langchain
+langchain_community
+chromadb
+sentence-transformers
+numpy
+requests
+pypdf
+PyMuPDF
